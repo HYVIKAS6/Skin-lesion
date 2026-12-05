@@ -13,6 +13,13 @@ def main():
     project = Path(__file__).resolve().parent
     env = os.environ.copy()
     env.setdefault("OMP_NUM_THREADS", "2")
+    from inference_ui import ARTIFACTS, ARTIFACT_NAMES
+    missing = [name for name in ARTIFACT_NAMES if not (ARTIFACTS / name).is_file()]
+    if missing:
+        parser.exit(1, f"Missing {', '.join(missing)} in {ARTIFACTS}. "
+                    "Extract the full runnable project ZIP or set LESION_ARTIFACTS "
+                    "to the directory containing the fitted model and calibration.\n")
+    env["LESION_ARTIFACTS"] = str(ARTIFACTS)
     if args.interface == "website":
         if not (project / "frontend/dist/index.html").is_file():
             parser.exit(1, "Build the React client with npm ci and npm run build inside frontend.\n")

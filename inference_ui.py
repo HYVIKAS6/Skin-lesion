@@ -13,7 +13,21 @@ from zipfile import BadZipFile, ZipFile
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 BASE_DIR = Path(__file__).resolve().parent
-ARTIFACTS = Path(os.getenv("LESION_ARTIFACTS", BASE_DIR / "artifacts")).resolve()
+def resolve_artifact_directory():
+    bundled = BASE_DIR / "artifacts"
+    configured = os.environ.get("LESION_ARTIFACTS", "").strip()
+    if not configured:
+        return bundled
+    candidate = (BASE_DIR / Path(configured).expanduser()).resolve()
+    # A stale override from a previous launch can point to an empty directory.
+    # Never mix a partially installed custom model with another calibration file.
+    if not any((candidate / name).exists() for name in ("model.pt", "calibration.json")):
+        if all((bundled / name).is_file() for name in ("model.pt", "calibration.json")):
+            return bundled
+    return candidate
+
+
+ARTIFACTS = resolve_artifact_directory()
 DATASET = Path(os.getenv("LESION_DATASET", BASE_DIR / "dataset")).resolve()
 MAX_BYTES = 8 * 1024 * 1024
 MAX_PIXELS = 20_000_000
