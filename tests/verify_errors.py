@@ -16,6 +16,9 @@ with tempfile.TemporaryDirectory() as scratch:
     with closing(sqlite3.connect(os.environ["LESION_DB"])) as legacy, legacy:
         legacy.execute("CREATE TABLE analysis_event (occurred_at TEXT DEFAULT CURRENT_TIMESTAMP, outcome TEXT NOT NULL)")
         legacy.execute("INSERT INTO analysis_event (outcome) VALUES ('legacy_event')")
+    import inference_ui
+    # Exercise an installation where neither the custom path nor bundled weights exist.
+    inference_ui.ARTIFACTS = Path(os.environ['LESION_ARTIFACTS'])
     from api import app
 
     with TestClient(app) as client:
