@@ -1,0 +1,17 @@
+work/
+dataset/
+data/
+artifacts/
+runtime/
+.env
+.env.*
+*.sqlite*
+*.pt
+*.pth
+*.jpg
+*.jpeg
+*.zip
+node_modules/
+dist/
+__pycache__/
+.venv/
