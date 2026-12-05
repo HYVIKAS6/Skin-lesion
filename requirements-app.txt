@@ -1,0 +1,5 @@
+fastapi
+Pillow
+SQLAlchemy>=2,<3
+uvicorn
+streamlit

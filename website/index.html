@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calibrated AI Skin Lesion Diagnosis System</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <script type="module" src="/static/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#home">Lesion Research</a>
+      <nav aria-label="Main navigation">
+        <a href="#analysis">Analyze Image</a>
+        <a href="#evaluation">Model Evaluation</a>
+        <a href="#method">How It Works</a>
+        <a href="#about">Research &amp; About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="frame">
+    <section id="home" class="hero">
+      <p class="eyebrow">Academic research prototype</p>
+      <h1>Calibrated AI Skin Lesion Diagnosis System</h1>
+      <p class="intro">Explore confidence-aware skin lesion classification through explainable artificial intelligence.</p>
+      <div class="actions">
+        <a class="button primary" href="#analysis">Analyze Dermoscopic Image</a>
+        <a class="button secondary" href="#method">Explore How It Works</a>
+      </div>
+    </section>
+
+    <section id="analysis" aria-labelledby="analysis-title">
+      <h2 id="analysis-title">Analyze an image</h2>
+      <p>This academic prototype is for research demonstrations only. It cannot diagnose a lesion or guide treatment.</p>
+      <div class="card upload-grid">
+        <form id="upload">
+          <label for="image-input">Choose a dermoscopic image</label>
+          <p id="input-help" class="note">Drop or browse for a JPEG or PNG up to 8 MiB. Use a dermoscopic image acquired with a dermatoscope. The service processes uploads in memory.</p>
+          <input type="file" id="image-input" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-describedby="input-help">
+          <div id="demo-options" hidden>
+            <label for="demo-select">Permitted academic demonstration images</label>
+            <select id="demo-select"></select>
+            <button type="button" id="demo-load" class="secondary">Load example</button>
+            <p id="demo-attribution" class="note"></p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="submit" disabled>Run analysis</button>
+            <button type="button" class="secondary" id="remove" hidden>Remove image</button>
+          </div>
+          <p id="analysis-status" aria-live="polite"></p>
+        </form>
+        <figure id="preview" hidden>
+          <img id="input-preview" alt="Preview of the selected dermoscopic image">
+          <figcaption id="file-info"></figcaption>
+        </figure>
+      </div>
+      <div id="result" hidden class="card" aria-labelledby="result-title">
+        <h3 id="result-title" tabindex="-1">AI model prediction</h3>
+        <p id="prediction"></p>
+        <p id="prediction-context" class="note"></p>
+        <div class="confidence">
+          <div><span>Raw model confidence</span><strong id="raw"></strong></div>
+          <div><span>Calibrated model confidence</span><strong id="calibrated"></strong></div>
+        </div>
+        <p>Calibration uses validation data to align confidence with observed correctness. The displayed confidence applies to the model’s output and cannot establish an individual medical probability.</p>
+        <table>
+          <caption>Calibrated class probabilities</caption>
+          <thead><tr><th scope="col">Lesion category</th><th scope="col">Probability</th></tr></thead>
+          <tbody id="probabilities"></tbody>
+        </table>
+        <h4>Grad-CAM explanation</h4>
+        <p id="grad-cam-signal" hidden>Grad-CAM detected no positive activation for this prediction.</p>
+        <p>Highlighted regions indicate areas that influenced the model's prediction. They do not confirm the presence or boundaries of a disease.</p>
+        <div class="image-grid">
+          <figure><img id="original" alt="Original analysis image"><figcaption>Original</figcaption></figure>
+          <figure><img id="heatmap" alt="Grad-CAM activation map for the predicted class"><figcaption>Heatmap</figcaption></figure>
+          <figure>
+            <div class="overlay"><img id="overlay-base" alt="Original image with adjustable activation overlay"><img id="overlay-tint" alt=""></div>
+            <figcaption>Overlay</figcaption>
+          </figure>
+        </div>
+        <label for="opacity">Overlay opacity</label>
+        <input type="range" id="opacity" min="0" max="100" value="60">
+        <p>Relative positive activation ranges from dark violet at the low end to light orange at the high end.</p>
+        <p>This academic prototype is for research demonstrations only. It cannot diagnose a lesion or guide treatment.</p>
+      </div>
+    </section>
+
+    <section id="evaluation" aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">Model evaluation</h2>
+      <p>Metrics and figures are drawn from the current local experiment artifacts.</p>
+      <div class="card">
+        <p id="evaluation-status" role="status">Checking evaluation artifacts…</p>
+        <div id="evaluation-plots" class="image-grid"></div>
+        <table id="class-evaluation" hidden>
+          <caption>Test set performance by lesion category</caption>
+          <thead><tr><th scope="col">Category</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Samples</th></tr></thead>
+          <tbody id="evaluation-rows"></tbody>
+        </table>
+        <details id="evaluation-data" hidden>
+          <summary>Measured values and supporting data</summary>
+          <pre id="evaluation-report"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How it works</h2>
+      <ol class="workflow">
+        <li><strong>Validate</strong> Decode a dermoscopic image and check its format and size.</li>
+        <li><strong>Prepare</strong> Convert to RGB and apply the CNN’s input preprocessing.</li>
+        <li><strong>Classify</strong> A pretrained lightweight CNN assigns scores to seven HAM10000 categories.</li>
+        <li><strong>Calibrate</strong> Adjust the scores using a temperature fitted on validation data.</li>
+        <li><strong>Explain</strong> Use prediction gradients to locate influential regions in the image.</li>
+      </ol>
+      <details><summary>Optional lesion segmentation</summary>
+        <p>Lesion segmentation is an optional research stage and is unavailable in this interface.</p>
+      </details>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Research &amp; about</h2>
+      <p>Department of Computer Science and Engineering (Artificial Intelligence), Maharaja Institute of Technology Mysore.</p>
+      <dl class="context">
+        <dt>Research team</dt><dd>Team 27, fifth semester, 2026–2027</dd>
+        <dt>Team members</dt><dd>Vikas H Y (4MH24CA058), Srujan Bharadwaj S (4MH24CA052)</dd>
+        <dt>Guide</dt><dd>Prof. Saritha D</dd>
+        <dt>Dataset</dt><dd><a href="https://doi.org/10.7910/DVN/DBW86T">HAM10000 repository and attribution</a></dd>
+      </dl>
+    </section>
+  </main>
+  <footer class="frame"><a href="/static/admin.html">Administration</a></footer>
+</body>
+</html>
+

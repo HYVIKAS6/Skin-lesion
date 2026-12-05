@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration · Lesion Research</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <script type="module" src="/static/admin.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="frame header-inner"><a class="wordmark" href="/">Lesion Research</a></div></header>
+  <main class="frame">
+    <section class="hero">
+      <h1>Administration</h1>
+      <div class="card">
+        <form id="sign-in">
+          <label for="token">Local administrator token</label>
+          <input type="password" id="token" required autocomplete="off">
+          <button class="primary">Check system status</button>
+        </form>
+        <p id="admin-status" role="status"></p>
+        <pre id="admin-output" hidden></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

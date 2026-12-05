@@ -1,0 +1,9 @@
+{
+  "name": "calibrated-lesion-research-ui",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build" },
+  "dependencies": { "react": "^19.1.0", "react-dom": "^19.1.0" },
+  "devDependencies": { "@types/react": "^19.1.0", "@types/react-dom": "^19.1.0", "typescript": "^5.9.0", "vite": "^7.2.0", "tailwindcss": "^4.1.0", "@tailwindcss/vite": "^4.1.0" }
+}
